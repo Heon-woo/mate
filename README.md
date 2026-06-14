@@ -3,6 +3,12 @@
 팀 KPI와 상위 조직 KPI 연결 관계, Weekly Summary, 역할별 Work Space를 제공하는
 사내 웹 애플리케이션입니다.
 
+> 웹 개발과 Git이 처음이라면
+> [완전 초보자 시작 안내서](docs/BEGINNER_GUIDE_KO.md)부터 읽으세요.
+> GitHub에서 프로젝트 받기, VS Code 실행, 폴더와 파일 역할, Commit과 Push까지
+> 순서대로 설명합니다. 같은 내용의 Word 문서도 `docs/BEGINNER_GUIDE_KO.docx`에
+> 있습니다.
+
 ## 사내 클라우드 기준
 
 프론트엔드와 백엔드는 서로 독립된 프로젝트 폴더입니다.
@@ -167,6 +173,8 @@ API 또는 보안 구역 내 문서 변환 절차를 사용해야 합니다.
 GitHub 배포본에는 다음 자료를 함께 제공합니다.
 
 - `CLAUDE_START_HERE.txt`: AI 또는 후속 개발자가 처음 읽을 안내
+- `docs/BEGINNER_GUIDE_KO.md`: VS Code, Git, 실행, 파일 역할을 설명하는 초보자 안내
+- `docs/BEGINNER_GUIDE_KO.docx`: 초보자 안내의 Word 버전
 - `docs/KPI_Align_Tree_LLM_Handoff_Guide.md`: 구조, API, 개발 원칙
 - `docs/KPI_Align_Tree_Project_Guide.docx`: 초보자용 프로젝트 안내서
 - `screenshots/`: 1920×1080 기준 주요 화면 예시
