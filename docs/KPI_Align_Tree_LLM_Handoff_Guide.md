@@ -205,6 +205,10 @@ ALLOW_DEMO_IDENTITY=false
 `linkedKpiIds`는 팀 KPI가 연결된 정확한 상위 KPI ID 목록이다. 같은 카테고리 안에
 KPI가 여러 개 있을 수 있으므로 카테고리 이름만으로 연결을 판단하면 안 된다.
 
+Weekly Report 업로드는 관리자, 해당 팀의 Team Leader, 해당 팀이 속한 그룹의
+Level Leader만 허용한다. 일반 Member에게는 업로드 폼 대신 조회 전용 안내를
+표시하며, 실제 권한은 반드시 FastAPI에서 다시 검사한다.
+
 ## 8. 로컬 실행
 
 ### Backend

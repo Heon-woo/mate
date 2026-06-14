@@ -213,6 +213,19 @@ function getCurrentWeek() {
   return `${target.getUTCFullYear()}-W${String(weekNumber).padStart(2, "0")}`;
 }
 
+function canUploadTeamReport(team) {
+  const user = state.session;
+  if (!user || !team) return false;
+  if (user.isAdmin || user.role === "admin") return true;
+  if (user.workspaceRole === "team_leader") {
+    return user.managedTeamId === team.id;
+  }
+  if (user.workspaceRole === "level_leader") {
+    return user.managedGroupId === team.groupId;
+  }
+  return false;
+}
+
 async function fetchJson(path, options) {
   const headers = new Headers(options?.headers || {});
   if (CURRENT_IDENTITY) {
@@ -1154,6 +1167,7 @@ function renderDrawerBody() {
   const team = state.teamDetail;
   const latest = state.reports[0] || team.latestReport;
   const visibleReports = state.historyExpanded ? state.reports : state.reports.slice(0, 3);
+  const canUpload = canUploadTeamReport(team);
 
   elements.drawerBody.innerHTML = `
     <div class="detail-meta">
@@ -1192,29 +1206,45 @@ function renderDrawerBody() {
       </div>
     </section>
 
-    <section class="detail-section">
-      <div class="detail-section-header">
-        <h3>Weekly Summary 업로드</h3>
-        <span class="report-week">DOCX · TXT · MD / 최대 10MB</span>
-      </div>
-      <form class="upload-form" id="uploadForm">
-        <label class="field-label" for="weekLabel">대상 주차</label>
-        <input
-          class="week-input"
-          id="weekLabel"
-          name="week_label"
-          type="week"
-          value="${getCurrentWeek()}"
-          required
-        />
-        <label class="file-drop" for="reportFile">
-          <input id="reportFile" name="report_file" type="file" accept=".docx,.txt,.md" required />
-          <strong>보고서 파일을 선택하세요</strong>
-          <span id="fileName">Word 문서에서 텍스트를 추출해 자동 요약합니다.</span>
-        </label>
-        <button class="primary-button" type="submit">업로드 및 AI 요약</button>
-      </form>
-    </section>
+    ${
+      canUpload
+        ? `
+          <section class="detail-section">
+            <div class="detail-section-header">
+              <h3>Weekly Summary 업로드</h3>
+              <span class="report-week">DOCX · TXT · MD / 최대 10MB</span>
+            </div>
+            <form class="upload-form" id="uploadForm">
+              <label class="field-label" for="weekLabel">대상 주차</label>
+              <input
+                class="week-input"
+                id="weekLabel"
+                name="week_label"
+                type="week"
+                value="${getCurrentWeek()}"
+                required
+              />
+              <label class="file-drop" for="reportFile">
+                <input id="reportFile" name="report_file" type="file" accept=".docx,.txt,.md" required />
+                <strong>보고서 파일을 선택하세요</strong>
+                <span id="fileName">Word 문서에서 텍스트를 추출해 자동 요약합니다.</span>
+              </label>
+              <button class="primary-button" type="submit">업로드 및 AI 요약</button>
+            </form>
+          </section>
+        `
+        : `
+          <section class="detail-section">
+            <div class="detail-section-header">
+              <h3>Weekly Summary 업로드</h3>
+              <span class="report-week">조회 전용</span>
+            </div>
+            <p class="report-week">
+              관리자, 해당 팀장 또는 해당 그룹 Level Leader만 보고서를 업로드할 수 있습니다.
+            </p>
+          </section>
+        `
+    }
 
     <section class="detail-section">
       <div class="detail-section-header">
@@ -1235,11 +1265,11 @@ function renderDrawerBody() {
   `;
 
   const fileInput = document.querySelector("#reportFile");
-  fileInput.addEventListener("change", () => {
+  fileInput?.addEventListener("change", () => {
     document.querySelector("#fileName").textContent =
       fileInput.files[0]?.name || "Word 문서에서 텍스트를 추출해 자동 요약합니다.";
   });
-  document.querySelector("#uploadForm").addEventListener("submit", uploadReport);
+  document.querySelector("#uploadForm")?.addEventListener("submit", uploadReport);
   document.querySelector("#historyToggle")?.addEventListener("click", () => {
     state.historyExpanded = !state.historyExpanded;
     renderDrawerBody();

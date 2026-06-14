@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, File, Form, Header, HTTPException, Uploa
 
 from ..core.config import settings
 from ..database import UPLOAD_DIR
+from ..permissions import can_upload_team_report, is_admin
 from ..repository import (
     get_admin_activity_logs,
     get_admin_analytics,
@@ -45,8 +46,8 @@ def current_user(
             group_path=unquote(x_user_group or "조직 정보 미연동").strip(),
             initials=(initials or "US").upper(),
         )
-    elif x_user_id is not None:
-        # Local API testing fallback. Production should trust only SSO proxy headers.
+    elif x_user_id is not None and settings.allow_demo_identity:
+        # Local API testing fallback. Production trusts only SSO proxy headers.
         user = get_user(x_user_id)
     elif settings.allow_demo_identity:
         user = get_user(1)
@@ -58,7 +59,7 @@ def current_user(
 
 
 def admin_user(user: dict = Depends(current_user)) -> dict:
-    if not user["isAdmin"]:
+    if not is_admin(user):
         raise HTTPException(status_code=403, detail="관리자 권한이 필요합니다.")
     return user
 
@@ -154,9 +155,16 @@ async def upload_report(
     team_id: int,
     week_label: str = Form(...),
     report_file: UploadFile = File(...),
+    user: dict = Depends(current_user),
 ) -> dict:
-    if not get_team_detail(team_id):
+    team = get_team_detail(team_id)
+    if not team:
         raise HTTPException(status_code=404, detail="팀을 찾을 수 없습니다.")
+    if not can_upload_team_report(user, team_id, team.get("groupId")):
+        raise HTTPException(
+            status_code=403,
+            detail="이 팀의 Weekly Report를 업로드할 권한이 없습니다.",
+        )
     if not re.fullmatch(r"\d{4}-W\d{2}", week_label):
         raise HTTPException(status_code=400, detail="주차 형식은 YYYY-Www 이어야 합니다.")
 
@@ -185,5 +193,10 @@ async def upload_report(
         source_text=source_text,
         file_name=original_name,
         uploaded_at=timestamp.isoformat(),
+    )
+    record_activity(
+        user["id"],
+        "upload_report",
+        f"{team['name']} {week_label} Weekly Report 업로드",
     )
     return {"report": report}

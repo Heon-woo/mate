@@ -46,6 +46,10 @@ backend/
 
 - `FRONTEND_ORIGINS`: CORS 허용 URL을 쉼표로 구분
 - `ALLOW_DEMO_IDENTITY`: 운영에서는 반드시 `false`
+
+`X-User-Id`는 `ALLOW_DEMO_IDENTITY=true`인 로컬 데모 환경에서만 허용됩니다.
+Weekly Report 업로드는 관리자, 해당 팀장 또는 해당 그룹 Level Leader만
+가능하며 API 라우터에서 권한을 다시 검사합니다.
 - `KPI_DATA_DIR`: DB와 업로드 파일이 저장되는 영구 볼륨 경로
 - `MAX_UPLOAD_BYTES`: 업로드 최대 크기
 - `PORT`: `start.sh`에서 사용하는 클라우드 포트

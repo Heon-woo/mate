@@ -60,6 +60,10 @@
 - Weekly Report DOCX/TXT/MD 업로드와 요약
 - 관리자 전용 사용자 활동 분석
 
+Weekly Report 업로드는 백엔드에서 권한을 재검증합니다. 관리자, 해당 팀의
+Team Leader, 해당 팀이 속한 그룹의 Level Leader만 업로드할 수 있으며 일반
+Member는 기존 Summary와 History를 조회할 수 있습니다.
+
 ## Windows 개발 환경
 
 필수 설치:
