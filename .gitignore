@@ -1,0 +1,28 @@
+.DS_Store
+.idea/
+.vscode/
+*.log
+Thumbs.db
+Desktop.ini
+
+# Frontend
+node_modules/
+dist/
+.pnpm-store/
+
+# Backend
+.venv/
+__pycache__/
+*.py[cod]
+backend/data/*.db*
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Generated delivery artifacts
+outputs/*.zip
+work/docx_render*/

@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      ALLOW_DEMO_IDENTITY: "true"
+      FRONTEND_ORIGINS: "http://localhost:8080"
+      KPI_DATA_DIR: "/app/data"
+    volumes:
+      - kpi_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  kpi_data:

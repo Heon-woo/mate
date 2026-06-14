@@ -1,0 +1,65 @@
+제목: [공유] KPI Align Tree 웹 애플리케이션 MVP 및 개발 안내서
+
+안녕하세요.
+
+팀 KPI와 상위 조직 KPI의 연결 관계를 시각화하고, 팀별 KPI 진척도와
+Weekly Report 요약을 관리하기 위한 KPI Align Tree 웹 애플리케이션 MVP를
+공유드립니다.
+
+개발 환경은 프론트엔드 React 18, Node.js 20, Vite, pnpm이고,
+백엔드는 Python 3.10/3.11 표준 FastAPI 구조입니다. 사내 클라우드에서 각각
+독립 프로젝트로 등록할 수 있도록 frontend와 backend 폴더를 분리했습니다.
+
+주요 기능은 다음과 같습니다.
+
+1. M&T → SYLD → DRAM PTE/WUXI 그룹 KPI 연결 구조 표시
+2. 하위 그룹 선택 시 최대 10개 팀을 가로 목록으로 표시
+3. 기본 상태에서는 KPI 이름과 진척도만 표시
+4. 팀 KPI 선택 시 실제 연결된 상위 KPI와 선택 KPI의 설명만 펼쳐 표시
+5. Level 1·2·3 및 Team KPI별 진척도 표시 설정
+6. 팀 KPI 세부 내용, 담당자, 진척도 및 Weekly Summary 확인
+7. Word(DOCX) Weekly Report 업로드 및 자동 요약
+8. 최근 Weekly Summary 이력 조회
+9. 팀당 3~6개 KPI 및 같은 카테고리 내 복수 KPI 지원
+10. 기본 숨김 방식의 접이식 가이드 메뉴와 상단 사용자 정보
+11. 관리자 전용 Daily/Weekly/Monthly 접속 추세 및 활동 로그
+12. 일반 사용자의 관리자 API 접근 차단
+13. 1920×1080 기준 글자 크기와 팀 KPI 카드 간격 개선
+14. KPI 카테고리·이름·담당자 검색 및 상하위 연결 강조
+15. 접속자에게 할당된 KPI를 즉시 찾는 내 KPI 기능
+16. 관리자 전용 접속 사용자 목록 및 원본 활동 로그 API
+17. Level3 그룹 재클릭 시 선택 해제
+18. 팀 선택 시 KPI 수, 평균 진척도, 카테고리별 개수, 최신 Weekly Summary 표시
+19. 선택한 팀의 KPI만 카테고리별로 구분해 표시
+20. KPI Align Tree와 역할별 Work Space 화면 분리
+21. 팀원·팀장·Level Leader·관리자별 담당 KPI와 관리 범위 제공
+22. seed.py에서 팀장과 Level Leader의 관리 팀/그룹 설정 가능
+
+첨부 파일:
+
+- KPI_Align_Tree_Gmail_Attachment.zip
+  - 프론트엔드와 FastAPI 백엔드 소스
+  - Windows 실행 파일
+  - Docker 및 Bitbucket 설정
+  - 초보자용 Word 안내서
+  - LLM/개발자용 텍스트 인수인계 문서
+  - Gmail 전송용 파일명 복원 안내
+
+Gmail 보안 정책상 `.cmd`, `.js`, `.jsx` 파일은 ZIP 내부에 있어도 차단될 수 있어,
+메일용 ZIP 안에서는 해당 파일 이름 끝에 `.txt`를 추가해 포장했습니다.
+압축 해제 후 `GMAIL_PACKAGE_WINDOWS_RESTORE_GUIDE.txt`의 안내에 따라 마지막
+`.txt` 확장자를 제거해 주세요.
+
+Windows 환경에서는 Node.js 20과 Python 3.10 또는 3.11을 설치한 뒤 전체
+프로젝트 압축을 해제하고 아래 파일을 순서대로 실행하면 됩니다.
+
+1. scripts\setup-windows.cmd  (최초 1회)
+2. scripts\start-windows.cmd  (애플리케이션 실행)
+
+현재 버전은 기능과 화면 흐름을 검증하기 위한 MVP입니다. 실제 사내 운영 전에는
+SSO 및 사용자 권한, PostgreSQL 등 운영 DB, 파일 보안 검사, DRM 연동 정책,
+사내 승인 AI 모델 연동을 추가해야 합니다.
+
+상세한 프로젝트 구조와 향후 개발 방향은 첨부된 Word 안내서를 참고 부탁드립니다.
+
+감사합니다.

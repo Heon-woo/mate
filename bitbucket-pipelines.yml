@@ -1,0 +1,38 @@
+image: python:3.11-slim
+
+definitions:
+  services:
+    docker:
+      memory: 3072
+
+pipelines:
+  default:
+    - parallel:
+        - step:
+            name: Backend test
+            caches:
+              - pip
+            script:
+              - pip install -r backend/requirements.txt
+              - cd backend
+              - python -m compileall -q app
+              - python -m unittest discover -s tests
+        - step:
+            name: Frontend syntax check
+            image: node:20.19-alpine
+            caches:
+              - node
+            script:
+              - corepack enable
+              - corepack prepare pnpm@10.33.4 --activate
+              - cd frontend
+              - pnpm install --frozen-lockfile
+              - pnpm check
+              - pnpm build
+    - step:
+        name: Docker build
+        services:
+          - docker
+        script:
+          - docker build -t kpi-align-backend ./backend
+          - docker build -t kpi-align-frontend ./frontend
